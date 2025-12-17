@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { Grid, Paper, Typography, Box } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import { api } from '../api';
-import { useNavigate } from 'react-router-dom'; // EKLENDİ
+import { useNavigate } from 'react-router-dom'; 
 
 export default function Standings() {
     const [east, setEast] = useState([]);
     const [west, setWest] = useState([]);
-    const navigate = useNavigate(); // EKLENDİ
+    const navigate = useNavigate(); 
 
     useEffect(() => {
         api.getStandings().then(res => {

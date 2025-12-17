@@ -1,4 +1,4 @@
-// ... (Importlar aynı)
+
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Container, Paper, Typography, Box, Grid, CircularProgress, Button, ToggleButton, ToggleButtonGroup, Divider, Chip } from '@mui/material';
@@ -10,7 +10,7 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 export default function TeamDetail() {
     const { teamCode } = useParams();
     const navigate = useNavigate();
-    // ... (State tanımları aynı kalsın) ...
+
     const [loading, setLoading] = useState(true);
     const [games, setGames] = useState([]);
     const [teamInfo, setTeamInfo] = useState(null); 
@@ -23,7 +23,7 @@ export default function TeamDetail() {
     const [allPlayersRole, setAllPlayersRole] = useState([]);
     const [allPlayersLast5, setAllPlayersLast5] = useState([]);
 
-    // ... (UseEffect aynı kalsın, dokunmaya gerek yok) ...
+
     useEffect(() => {
         const fetchData = async () => {
             setLoading(true);

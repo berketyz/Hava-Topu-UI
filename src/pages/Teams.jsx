@@ -24,8 +24,8 @@ export default function Teams() {
                 sx={{ 
                     borderRadius: 3, 
                     height: 180, 
-                    width: '100%', // DÜZELTME: Genişliği fulledik
-                    display: 'flex', // İçeriği esnetmek için
+                    width: '100%', 
+                    display: 'flex', 
                     transition: '0.2s', 
                     '&:hover': { transform: 'scale(1.05)', boxShadow: 6 } 
                 }}

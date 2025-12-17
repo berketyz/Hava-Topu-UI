@@ -6,8 +6,8 @@ import PlayerStats from './pages/PlayerStats';
 import Standings from './pages/Standings';
 import Results from './pages/Results';
 import GameDetail from './pages/GameDetail';
-import Teams from './pages/Teams';           // <-- BU EKLENDİ
-import TeamDetail from './pages/TeamDetail'; // <-- BU EKLENDİ
+import Teams from './pages/Teams';           
+import TeamDetail from './pages/TeamDetail'; 
 import PlayerDetail from './pages/PlayerDetail';
 
 function App() {

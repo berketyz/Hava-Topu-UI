@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Tabs, Tab, Box, Typography, Paper, Container } from '@mui/material'; // Container eklendi
+import { Tabs, Tab, Box, Typography, Paper, Container } from '@mui/material'; 
 import StatsTable from '../components/StatsTable';
 import { api } from '../api';
 import HomeIcon from '@mui/icons-material/Home';
@@ -34,7 +34,7 @@ export default function TeamStats() {
         );
     };
 
-    // SENİN GÖNDERDİĞİN SÜTUNLAR (Dokunulmadı)
+
     const allCols = [
         { field: 'teamCode', headerName: 'Team', width: 110, pinnedLeft: true, renderCell: renderLogo },
         { field: 'gamesPlayed', headerName: 'GP', width: 60, type: 'number' },
@@ -63,8 +63,7 @@ export default function TeamStats() {
     const locCols = [{ field: 'location', headerName: 'Location', width: 120, renderCell: renderLocation }, ...allCols];
 
     return (
-        // DEĞİŞİKLİK BURADA: Box yerine Container kullanıldı.
-        // maxWidth={false} sayesinde ekranın %100'ünü kullanır ama padding (boşluk) bırakır.
+
         <Container maxWidth={false} sx={{ mt: 4, mb: 4, px: { xs: 1, md: 3 } }}>
             <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold', color: '#1a237e' }}>
                 Takım İstatistikleri

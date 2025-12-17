@@ -61,7 +61,7 @@ export default function PlayerStats() {
     const colsDet = [{ field: 'location', headerName: 'Loc', width: 90, renderCell: renderLocation }, { field: 'role', headerName: 'Role', width: 90 }, ...allCols];
 
     return (
-        // DEĞİŞİKLİK BURADA: Box yerine Container, maxWidth={false}
+
         <Container maxWidth={false} sx={{ mt: 4, mb: 4, px: { xs: 1, md: 3 } }}>
             <Typography variant="h4" gutterBottom sx={{ fontWeight: 'bold', color: '#d32f2f' }}>
                 Oyuncu İstatistikleri
