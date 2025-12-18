@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:5095/api/Nba'; // Portu kontrol et (5095 mi 5000 mi?)
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5095/api/Nba';
 
 export const api = {
     // İşlem Butonları
