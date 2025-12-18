@@ -8,10 +8,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import SportsBasketballIcon from '@mui/icons-material/SportsBasketball';
 import CloseIcon from '@mui/icons-material/Close';
 import SettingsIcon from '@mui/icons-material/Settings';
+import NoteIcon from '@mui/icons-material/Note';
+import LogoutIcon from '@mui/icons-material/Logout';
+import LoginIcon from '@mui/icons-material/Login';
 import { api } from '../api';
+import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
     const navigate = useNavigate();
+    const { isAuthenticated, user, logout } = useAuth();
     const [openSearch, setOpenSearch] = useState(false);
     const [allPlayers, setAllPlayers] = useState([]);
     const [searchName, setSearchName] = useState('');
@@ -80,6 +85,38 @@ export default function Navbar() {
                         <Button color="inherit" component={Link} to="/stats-teams">TAKIM İSTATİSTİKLERİ</Button>
                         <Button color="inherit" component={Link} to="/stats-players">OYUNCU İSTATİSTİKLERİ</Button>
                         <Button color="inherit" component={Link} to="/standings" sx={{ fontWeight: 'bold', color: '#ffecb3' }}>LİG SIRALAMASI</Button>
+
+                        <Divider orientation="vertical" flexItem sx={{ bgcolor: 'rgba(255,255,255,0.3)', height: 25, alignSelf: 'center' }} />
+
+                        {/* 4. KULLANICI */}
+                        {isAuthenticated ? (
+                            <>
+                                <Button 
+                                    color="inherit" 
+                                    component={Link} 
+                                    to="/notes"
+                                    startIcon={<NoteIcon />}
+                                >
+                                    NOTLAR
+                                </Button>
+                                <Button 
+                                    color="inherit" 
+                                    onClick={logout}
+                                    startIcon={<LogoutIcon />}
+                                >
+                                    {user?.username}
+                                </Button>
+                            </>
+                        ) : (
+                            <Button 
+                                color="inherit" 
+                                component={Link} 
+                                to="/login"
+                                startIcon={<LoginIcon />}
+                            >
+                                GİRİŞ YAP
+                            </Button>
+                        )}
                     </Stack>
                 </Toolbar>
             </AppBar>

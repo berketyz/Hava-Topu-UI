@@ -6,6 +6,7 @@ import { DataGrid } from '@mui/x-data-grid';
 import { api } from '../api';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import NotesSection from '../components/NotesSection';
 
 export default function TeamDetail() {
     const { teamCode } = useParams();
@@ -154,6 +155,12 @@ export default function TeamDetail() {
                     </Box>
                 </Grid>
             </Grid>
+
+            <NotesSection 
+                noteType="Team" 
+                referenceId={teamCode} 
+                referenceName={teamInfo?.teamName || teamCode} 
+            />
         </Container>
     );
 }

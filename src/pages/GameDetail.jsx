@@ -4,6 +4,7 @@ import { Container, Paper, Typography, Box, Grid, CircularProgress, Button, Tabs
 import { DataGrid } from '@mui/x-data-grid';
 import { api } from '../api';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import NotesSection from '../components/NotesSection';
 
 export default function GameDetail() {
     const { gameId } = useParams();
@@ -151,6 +152,12 @@ export default function GameDetail() {
                     />
                 </Box>
             </Paper>
+
+            <NotesSection 
+                noteType="Game" 
+                referenceId={gameId} 
+                referenceName={`${game.homeTeamCode} vs ${game.awayTeamCode} - ${new Date(game.gameDate).toLocaleDateString()}`} 
+            />
         </Container>
     );
 }

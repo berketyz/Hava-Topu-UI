@@ -4,6 +4,7 @@ import { Container, Paper, Typography, Box, Grid, CircularProgress, Button, Togg
 import { DataGrid } from '@mui/x-data-grid';
 import { api } from '../api';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import NotesSection from '../components/NotesSection';
 
 export default function PlayerDetail() {
     const { playerName } = useParams();
@@ -131,6 +132,12 @@ export default function PlayerDetail() {
                     </Paper>
                 </Grid>
             </Grid>
+
+            <NotesSection 
+                noteType="Player" 
+                referenceId={playerName} 
+                referenceName={playerName} 
+            />
         </Container>
     );
 }
